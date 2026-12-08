@@ -1,0 +1,87 @@
+
+
+/* Main-Document-Section */
+
+
+* {
+    /* outline: 1px solid limegreen; */
+}
+
+body {
+    background-color: black;
+    color: white;
+    text-align: center;
+    font-family: 'Papyrus', 'Lucida Handwriting', 'Roboto Slab', Helvetica, Arial, sans-serif;
+}
+
+
+/* Nav-Bar-Section */
+
+
+.side-nav-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url(umberto-mucelli-site-background.png);
+    background-size: cover;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 25%;
+    height: 100vh;
+}
+
+.nav-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    list-style-type: none;
+    padding-top: 60%;
+    margin: 0;
+}
+
+.nav-items {
+    font-size: 25px;
+    opacity: 70%;
+    padding-top: 5%;
+}
+
+.nav-items:hover {
+    opacity: 100%;
+}
+
+.signature {
+    font-size: 30px;
+    font-weight: lighter;
+    font-family: 'Brush Script MT';
+    opacity: 100%;
+    padding-top: 10%;
+    padding-right: 2.5%;
+}
+
+.nav-lines {
+    margin-left: 23%;
+    opacity: 60%;
+    width: 30vh;
+}
+
+.nav-links {
+    color: white;
+    text-decoration: none;
+}
+
+
+/* Main-Section */
+
+
+.main-body {
+    margin-left: 25%;
+    font-size: 25px;
+}
+
+.description {
+    margin: 0 30vh;
+}
+
+
+/* Footer-Section */
+
