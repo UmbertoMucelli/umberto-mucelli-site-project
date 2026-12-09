@@ -98,7 +98,7 @@ body {
 /* About-Section */
 .about-section {
     padding-bottom: 10px;
-    height: 10vh;
+    min-height: 10vh;
     width: 100%;
 }
 
@@ -545,7 +545,7 @@ p {
 /* Blog-Section */
 
 #blog {
-    margin-top: 65vh;
+    margin-top: 0vh;
 }
 
 .blog__scroll-container {
