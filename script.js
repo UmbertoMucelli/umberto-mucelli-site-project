@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         });
 
-            // Handle window resize
+        // Handle window resize
         window.addEventListener("resize", function () {
             if (window.innerWidth > 768) {
                 sideNav.classList.remove("active");
@@ -50,17 +50,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Modal System for Details
     const detailsElements = document.querySelectorAll("details");
-    
+
     detailsElements.forEach((detail, index) => {
         const summary = detail.querySelector("summary");
         const content = detail.querySelector("div, p");
-        
+
         if (summary && content) {
             // Prevent default details behavior
-            summary.addEventListener("click", function(e) {
+            summary.addEventListener("click", function (e) {
                 e.preventDefault();
                 detail.open = false; // Keep details closed
-                
+
                 // Create or get modal overlay
                 let modalOverlay = document.getElementById(`modal-overlay-${index}`);
                 if (!modalOverlay) {
@@ -68,50 +68,50 @@ document.addEventListener("DOMContentLoaded", function () {
                     modalOverlay.id = `modal-overlay-${index}`;
                     modalOverlay.className = "modal-overlay";
                     document.body.appendChild(modalOverlay);
-                    
+
                     // Create modal content
                     const modalContent = document.createElement("div");
                     modalContent.className = "modal-content";
-                    
+
                     // Create close button
                     const closeBtn = document.createElement("button");
                     closeBtn.className = "modal-close";
                     closeBtn.setAttribute("aria-label", "Close modal");
-                    
+
                     // Create modal title
                     const modalTitle = document.createElement("h2");
                     modalTitle.className = "modal-title";
                     modalTitle.textContent = summary.textContent.trim();
                     modalTitle.style.cssText = "color: gold; font-size: 28px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid gold;";
-                    
+
                     // Clone content
                     const clonedContent = content.cloneNode(true);
                     clonedContent.style.display = "block";
-                    
+
                     modalContent.appendChild(closeBtn);
                     modalContent.appendChild(modalTitle);
                     modalContent.appendChild(clonedContent);
                     modalOverlay.appendChild(modalContent);
-                    
+
                     // Close modal handlers
-                    closeBtn.addEventListener("click", function() {
+                    closeBtn.addEventListener("click", function () {
                         closeModal(modalOverlay);
                     });
-                    
-                    modalOverlay.addEventListener("click", function(e) {
+
+                    modalOverlay.addEventListener("click", function (e) {
                         if (e.target === modalOverlay) {
                             closeModal(modalOverlay);
                         }
                     });
-                    
+
                     // Close on Escape key
-                    document.addEventListener("keydown", function(e) {
+                    document.addEventListener("keydown", function (e) {
                         if (e.key === "Escape" && modalOverlay.classList.contains("active")) {
                             closeModal(modalOverlay);
                         }
                     });
                 }
-                
+
                 // Open modal
                 setTimeout(() => {
                     modalOverlay.classList.add("active");
@@ -120,12 +120,26 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
     });
-    
+
     function closeModal(modalOverlay) {
         modalOverlay.classList.remove("active");
         document.body.style.overflow = ""; // Restore scrolling
     }
 });
+
+fetch("./articles.json")
+    .then(response => response.json())
+    .then(articles => {
+        const container = document.querySelector(".blog__scroll-content");
+
+        articles.forEach(article => {
+            const card = document.createElement("div");
+            card.classList.add("blog-items");
+            card.textContent = article.title;
+            container.appendChild(card);
+        });
+    })
+    .catch(error => console.error(error));
 
 /* 
 // Temperature-Value
