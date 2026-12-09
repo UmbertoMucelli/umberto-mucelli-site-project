@@ -134,6 +134,7 @@ fetch("./articles.json")
 
         articles.forEach(article => {
             const card = document.createElement("div");
+            card.addEventListener("click", () => window.location.href = `article.html?id=${article.id}`);
             card.classList.add("blog-items");
             card.textContent = article.title;
             container.appendChild(card);
